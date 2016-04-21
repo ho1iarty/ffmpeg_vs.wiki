@@ -53,13 +53,13 @@ gas-preprocessor.pl(可选)
     --disable-doc \
     --extra-cflags="-I<include_path> -MT" \
     --extra-cxxflags="-I<include_path> -MT" \
-    --extra-ldflags="-L<lib_path> /nodefaultlib:msvcrt.lib" \
+    --extra-ldflags="-LIBPATH<lib_path> /nodefaultlib:msvcrt.lib" \
     --prefix=<install_path>
 	
 	make -j2
 	make install
 
-上述参数仅为示例，可根据自己的需求修改。其中`<include_path>，<lib_path>，<install_path>`在编译其它库时可以根据需要添加，比如libx264。  
+上述参数仅为示例，可根据自己的需求修改。其中`<include_path>，<lib_path>，<install_path>`在编译其它库时可以根据需要添加，比如libx264。其中--extra-ldflags不能像linux平台一下指定-L<lib_path>，因为msvc中的库目录指定方式为/LIBPATH:<lib_path>，所以此处需要按msvc的写法修改一下。  
 至此，FFmpeg编译完成。
 
 # 二、在Visual Studio 2013中编译FFmpeg
