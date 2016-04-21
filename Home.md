@@ -118,3 +118,9 @@ gas-preprocessor.pl(可选)
                                        ost->st->codec->pix_fmt, ost->st->codec->width, ost->st->codec->height, 1);
 
 至此，执行“生成（F7）”即可编译成功。
+
+
+***
+
+# 参考
+[CompilationGuide](https://trac.ffmpeg.org/wiki/CompilationGuide)中的CompilationGuide/WinRT和CompilationGuide/MSVC两部分。
